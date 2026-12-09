@@ -1,0 +1,905 @@
+/* 1. Reset CSS Dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 2. Latar Belakang Luar (Untuk Layar Lebar/Desktop/Tablet) */
+body {
+  background-color: #eef1f5; /* Warna abu-abu muda lembut untuk kontras */
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* Memposisikan konten persis di tengah */
+  align-items: flex-start;
+}
+
+/* 3. Container Utama (Mobile Container Card) */
+.lp-wrapper {
+  width: 100%;
+  max-width: 500px; /* Batas lebar maksimum di layar Tablet / PC */
+  background-color: #ffffff;
+  /* Box Shadow presisi untuk memisahkan konten dari background saat layar besar */
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 4. Pengaturan Gambar Slicing Dinamis */
+.lp-image {
+  width: 100%;
+  height: auto;
+  display: block; /* Mencegah celah/garis putih di bawah gambar */
+}
+
+/* 5. Container Video YouTube Responsif (Rasio 16:9 Fleksibel) */
+.video-section {
+  padding: 15px 13px; /* 16px atas-bawah, 20px kiri-kanan */
+  background-color: #ffffff; /* Mengikuti background landing page */
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* Rasio aspek 16:9 (9 / 16 = 0.5625) */
+  height: 0;
+  background-color: #000000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ==================================================================
+       === 3). ADVANCED CSS STACK CAROUSEL (SWAP WITH LOW OPACITY) ===
+       ================================================================== */
+/* Menyembunyikan radio controller asli agar bersih */
+.slide-controller {
+  display: none;
+}
+
+.carousel-view-area {
+  position: relative;
+  width: 100%;
+  max-width: 465px; /* Lebar ideal tampilan card e-book di HP */
+  aspect-ratio: 1/1;
+  height: auto; /* Kunci tinggi agar simetris */
+  margin: 1rem auto 0 auto;
+  box-sizing: border-box;
+  overflow: visible;
+  padding: 0 16px;
+}
+
+/* Setelan Dasar Card Gambar (state TIDAK AKTIF secara default) */
+.product-card {
+  position: absolute;
+  width: calc(100% - 32px);
+  height: auto;
+  left: 16px;
+  top: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  z-index: 1;
+  opacity: 0.35;
+  transform: translate3d(15px, 15px, 0) scale(0.93);
+
+  /* Transisi disederhanakan: cukup 1 easing standar */
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+
+  display: block;
+  cursor: default;
+}
+
+.product-card img {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- LOGIKA SWAP: cukup 1 aturan gabungan untuk card yang AKTIF --- */
+#slide1:checked ~ .carousel-view-area #card1,
+#slide2:checked ~ .carousel-view-area #card2,
+#slide3:checked ~ .carousel-view-area #card3 {
+  z-index: 3;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Setting Tombol Navigasi */
+.carousel-nav-arrows {
+  position: absolute;
+  top: 100%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 10;
+
+  /* Tombol keluar sedikit dari kotak gambar */
+  left: 40px;
+  right: 40px;
+}
+
+.arrow-btn {
+  width: 44px;
+  height: 44px;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #0c3c60;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  pointer-events: auto;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.arrow-btn:active {
+  transform: scale(0.9);
+  background-color: #5daad0;
+  color: #ffffff;
+}
+
+/* Sembunyikan semua panah, tampilkan sesuai slide aktif */
+.arrow-s1,
+.arrow-s2,
+.arrow-s3 {
+  display: none !important;
+}
+
+#slide1:checked ~ .carousel-view-area .arrow-s1,
+#slide2:checked ~ .carousel-view-area .arrow-s2,
+#slide3:checked ~ .carousel-view-area .arrow-s3 {
+  display: flex !important;
+}
+
+/* Navigasi Titik Manual (Bullets) */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 0rem;
+  margin-bottom: 1rem;
+}
+
+.carousel-dots label {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #cccccc;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    transform 0.3s;
+}
+
+#slide1:checked ~ .carousel-dots label[for="slide1"],
+#slide2:checked ~ .carousel-dots label[for="slide2"],
+#slide3:checked ~ .carousel-dots label[for="slide3"] {
+  background-color: #5daad0;
+  transform: scale(1.3);
+}
+
+/* ==================================================================
+       === 2). KOTAK BINGKAI IFRAME (PREVIEW CONTAINER) ===
+       ================================================================== */
+.pdf-section-wrapper {
+  width: calc(100% - 32px); /* Jarak aman 16px di kanan-kiri layar HP */
+  /* Menyelaraskan dengan section box sebelumnya */
+  margin: 1.5rem auto;
+  font-family:
+    "Montserrat",
+    -apple-system,
+    sans-serif;
+  text-align: center;
+  box-sizing: border-box;
+  margin-bottom: 1.2rem;
+}
+
+/* Teks Panduan di Atas Kotak PDF */
+.pdf-instruction-text {
+  color: #0c3c60; /* Warna biru gelap premium */
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: clamp(0.8rem, 3vw, 1.2rem);
+  font-size: clamp(0.85rem, 3.5vw, 1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Animasi Membal/Goyang Ringan pada Ikon Buku */
+.pdf-instruction-text span {
+  display: inline-block;
+  animation: bounceTiny 2s infinite ease-in-out;
+}
+
+.pdf-preview-container {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px; /* Sudut melengkung halus yang modern */
+  box-shadow: 0 0px 15px rgba(0, 0, 0, 0.397); /* Bayangan lembut agar terlihat melayang */
+  overflow: hidden; /* Memastikan sudut PDF ikut melengkung rapi */
+  position: relative;
+
+  /* Mengaktifkan scroll internal yang sangat mulus di iOS/Safari */
+  overflow-y: auto;
+}
+
+/* Pengaturan Elemen iFrame Utama */
+.pdf-iframe-view {
+  width: 100%;
+  aspect-ratio: 1/1.324; /*Rasio Kertas A4*/
+  border: none;
+  display: block;
+}
+
+/* KEYFRAMES ANIMASI */
+@keyframes bounceTiny {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 5. Sticky Floating Call-to-Action (CTA) Container */
+.sticky-cta {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px); /* Efek buram pada kaca melayang */
+  z-index: 99;
+}
+
+/* 6. Tombol CTA */
+.btn-action {
+  display: block;
+  width: 100%;
+  background-color: #25d366; /* Warna Hijau WhatsApp */
+  color: #ffffff;
+  text-align: center;
+  padding: 14px 0;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.btn-action:active {
+  transform: scale(0.98);
+  background-color: #1eb954;
+}
+
+/* ==================================================================
+   === COUNTDOWN  ===
+   ================================================================== */
+/* ==================================================================
+   === 1). BACKGROUND & LAYOUT UTAMA COUNTDOWN ===
+   ================================================================== */
+.countdown-section {
+  width: 100%;
+  background-color: #ffffff; /* Warna background super soft blue */
+  padding: clamp(0.9rem, 5vw, 1.7rem) 0;
+  text-align: center;
+  font-family:
+    "Montserrat",
+    -apple-system,
+    sans-serif;
+  box-sizing: border-box;
+  margin-top: -0.5rem;
+}
+
+.countdown-container {
+  width: calc(100% - 32px);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ==================================================================
+   === 2).STRUKTUR KARTU ANGKA (CARD STYLE) ===
+   ================================================================== */
+.countdown-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(6px, 2vw, 12px);
+}
+
+.countdown-card {
+  background-color: #ffffff;
+  border: 2px solid #e1eef5;
+  border-radius: 12px;
+  /* Membuat lebar kotak fleksibel mengikuti layar HP namun tetap proporsional */
+  width: clamp(65px, 18vw, 90px);
+  padding: clamp(10px, 2.5vw, 16px) 0;
+  box-shadow: 0 8px 20px rgba(12, 60, 96, 0.226);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Angka Jam, Menit, Detik */
+.countdown-number {
+  color: #dc3545; /* Merah kontras tinggi untuk efek urgensi */
+  font-weight: 800;
+  line-height: 1;
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  margin-bottom: 6px;
+}
+
+/* Teks Keterangan di Bawah Angka */
+.countdown-label {
+  color: #6c757d;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: clamp(0.65rem, 2.5vw, 0.8rem);
+}
+
+/* Titik Dua Pembatas ( : ) */
+.countdown-divider {
+  color: #0c3c60; /* Biru gelap premium bawaan Anda */
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: clamp(
+    12px,
+    3vw,
+    20px
+  ); /* Mengimbangi posisi label di bawah card */
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+}
+
+/* ==================================================================
+   === P R O M O ===
+   ================================================================== */
+/* ==================================================================
+   === 1). LAYOUT UTAMA SECTION HARGA ===
+   ================================================================== */
+.promo-price-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: clamp(1.5rem, 5vw, 2.5rem) 0;
+  text-align: center;
+  font-family:
+    "Montserrat",
+    -apple-system,
+    sans-serif;
+  box-sizing: border-box;
+  margin-top: -1rem;
+}
+
+.promo-price-container {
+  width: calc(100% - 32px);
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Teks Pengumuman Atas */
+.promo-announcement {
+  color: #000000;
+  font-weight: 700;
+  margin: 0 0 clamp(1.5rem, 5vw, 2.2rem) 0;
+  font-size: clamp(0.8rem, 3.5vw, 1.1rem);
+  letter-spacing: -0.02em;
+}
+
+/* ==================================================================
+   === 2). ANIMASI BADGE PROMO BERDENYUT (PULSE) ===
+   ================================================================== */
+.badge-promo-pulse {
+  background-color: #dc3545; /* Merah kontras tinggi */
+  color: #ffffff;
+  font-weight: 800;
+  padding: 2px clamp(6px, 1.5vw, 10px);
+  border-radius: 4px;
+  display: inline-block;
+
+  /* Menjalankan animasi denyut membesar-mengecil */
+  animation: promoPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes promoPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12); /* Membesar sedikit di tengah durasi */
+  }
+}
+
+/* ==================================================================
+   === 3). SEPARATOR HARGA LAMA & ANIMASI CORETAN SILANG (X) ===
+   ================================================================== */
+.old-price-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: clamp(0.5rem, 2vw, 1rem);
+}
+
+.old-price-text {
+  color: #b0b0b0; /* Abu-abu pudar sesuai video */
+  font-weight: 800;
+  font-size: clamp(1.8rem, 8vw, 3rem);
+  line-height: 1.1;
+}
+
+/* Pembuatan Garis coret Menggunakan Pseudo-Element ::before & ::after */
+.strike-line {
+  position: absolute;
+  top: 50%; /* Mengunci posisi tepat di tengah-tengah teks harga */
+  left: 0;
+  transform: translateY(-50%);
+  height: clamp(2px, 1vw, 3px); /* Ketebalan garis responsif */
+  background-color: #dc3545; /* Warna merah cerah */
+  border-radius: 4px;
+
+  width: 0; /* Dimulai dari lebar 0 agar animasi bergerak memanjang */
+  animation: drawStrike 3s infinite ease-out;
+}
+
+/* TIMELINE CORETAN BARU: Berdurasi 3 detik dengan jeda diam */
+@keyframes drawStrike {
+  0% {
+    width: 0;
+  }
+  20%,
+  85% {
+    width: 100%; /* Garis menyapu dari kiri dan mengunci penuh di kanan */
+  }
+  100% {
+    width: 0; /* Reset kembali ke nol untuk mengulang siklus */
+  }
+}
+
+/* ==================================================================
+   === 4). TAMPILAN HARGA BARU ===
+   ================================================================== */
+.new-price-text {
+  color: #000000;
+  font-weight: 900; /* Super Bold tebal sesuai video */
+  line-height: 1;
+  font-size: clamp(2.4rem, 10vw, 4rem);
+  animation: promoPulse 1.8s infinite ease-in-out;
+}
+
+/* ==================================================================
+   === B U T T O N S ===
+   ================================================================== */
+/* ==================================================================
+   === BACKGROUND & LAYOUT UTAMA CTA SECTION ===
+   ================================================================== */
+.cta-co-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: clamp(1rem, 3vw, 2rem) 0;
+  text-align: center;
+  font-family:
+    "Montserrat",
+    -apple-system,
+    sans-serif;
+  box-sizing: border-box;
+  margin-top: -1.5rem;
+}
+
+.cta-co-container {
+  width: calc(100% - 32px);
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ==================================================================
+   === TOMBOL PREMIUM DENGAN GLOW, PULSE, DAN GLASS SHINE ===
+   ================================================================== */
+.btn-co-premium {
+  position: relative;
+  overflow: hidden; /* Wajib agar efek kilatan cahaya tidak bocor keluar */
+  display: inline-block;
+  width: 80%;
+  box-sizing: border-box;
+
+  /* Pewarnaan & Tipografi */
+  background: linear-gradient(
+    135deg,
+    #dc3545 0%,
+    #569cb9 100%
+  ); /* Hijau segar psikologi konversi beli */
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none; /* Menghilangkan garis bawah link */
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+
+  /* Bentuk Fisik Tombol */
+  border-radius: 50px; /* Melengkung kapsul modern yang nyaman diklik di HP */
+  padding: clamp(4px, 3.5vw, 10px) clamp(7px, 5vw, 20px);
+  font-size: clamp(0.7rem, 3vw, 1rem);
+
+  /* Efek Bayangan Pendaran */
+  box-shadow: 0 8px 24px rgba(167, 59, 40, 0.35);
+
+  /* Menjalankan Animasi Denyut (Pulse) */
+  animation: btnPulse 2.2s infinite ease-in-out;
+  transition: all 0.3s ease;
+}
+
+/* Lapisan Kilatan Cahaya Kaca (Glass Shine / Glare Effect) */
+.btn-co-premium::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-30deg); /* Kemiringan sudut kilatan */
+  animation: btnShineSweep 4s infinite ease-in-out;
+}
+
+/* Interaksi saat kursor menyentuh tombol (PC/Laptop) */
+.btn-co-premium:hover {
+  background: linear-gradient(135deg, #569cb9 0%, #0c3c60 100%);
+  box-shadow: 0 10px 28px rgba(40, 137, 167, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ==================================================================
+   === TIMELINE ANIMASI BUTTON ===
+   ================================================================== */
+/* 1. Animasi Denyut Bernapas */
+@keyframes btnPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04); /* Membesar tipis 4% agar tombol terlihat hidup */
+  }
+}
+
+/* 2. Animasi Sapuan Cahaya Kaca per 4 Detik */
+@keyframes btnShineSweep {
+  0% {
+    left: -150%;
+  }
+  25% {
+    left: 150%;
+  } /* Kilatan melesat cepat di awal */
+  100% {
+    left: 150%;
+  } /* Jeda diam yang cukup sebelum kilatan berikutnya muncul */
+}
+
+/* ==================================================================
+   === SUB-TEKS KETERANGAN DI BAWAH TOMBOL ===
+   ================================================================== */
+.btn-subtext-note {
+  color: #6c757d; /* Abu-abu kalem tidak mendominasi tombol */
+  font-weight: 500;
+  font-style: italic;
+  margin: 12px 0 0 0;
+  font-size: clamp(0.75rem, 3vw, 0.95rem);
+  letter-spacing: 0.01em;
+}
+
+/* ==================================================================
+   === CSS FAQ SECTION (EXCLUSIVE ACCORDION) ===
+   ================================================================== */
+/* Container Utama */
+.img-faq-section {
+  background-color: #f8fafc;
+  padding: 40px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Judul Section Berbasis Teks */
+.img-faq-header {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  margin-bottom: 24px;
+  margin-top: -10px;
+  font-family: "Montserrat", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.img-faq-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f2e4a;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.img-faq-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* Pembungkus Daftar FAQ */
+.img-faq-container {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Kotak Per Item FAQ */
+.img-faq-item {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.img-faq-item:hover {
+  border-color: #cbd5e1;
+}
+
+.img-faq-item.is-open {
+  border-color: #0f2e4a;
+  box-shadow: 0 10px 15px -3px rgba(15, 46, 74, 0.1);
+}
+
+/* Tombol Pertanyaan */
+.img-faq-trigger {
+  width: 100%;
+  padding: 0 44px 0 4px;
+  margin: 0;
+  border: none;
+  background: #ffffff;
+  cursor: pointer;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Gambar Responsif */
+.img-faq-trigger img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: -12%;
+  margin-bottom: -12%;
+}
+
+/* Hanya memotong gambar PERTANYAAN, gambar jawaban tetap aman */
+.one .img-faq-trigger img,
+.two .img-faq-trigger img,
+.three .img-faq-trigger img,
+.five .img-faq-trigger img {
+  margin-top: -9%;
+}
+
+.for .img-faq-trigger img {
+  margin-top: -8%;
+  margin-bottom: -8%;
+}
+
+.img-faq-panel img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Container Ikon '+' ke Panah Merah */
+.img-faq-icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%);
+  font-size: 0;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Layer 1: Ikon '+' Biru */
+.img-faq-icon::before {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: #0f2e4a;
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  transition:
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease,
+    color 0.3s ease;
+}
+
+/* Layer 2: Ikon Panah ke Bawah Merah */
+.img-faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2.5px solid #dc2626;
+  border-bottom: 2.5px solid #dc2626;
+  opacity: 0;
+  transform: translate(-50%, -65%) rotate(-45deg) scale(0.7);
+  transition:
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+/* Animasi Ikon Saat FAQ Terbuka */
+.img-faq-item.is-open .img-faq-icon::before {
+  opacity: 0;
+  color: #dc2626;
+  transform: rotate(90deg) scale(0.7);
+}
+
+.img-faq-item.is-open .img-faq-icon::after {
+  opacity: 1;
+  transform: translate(-50%, -65%) rotate(45deg) scale(1);
+}
+
+/* Panel Jawaban (Animasi Smooth) */
+.img-faq-panel {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-10px);
+  background-color: #0f2e4a; /* Samakan hex code ini dengan warna navy gambar jawaban */
+  padding: 0 24px;
+  box-sizing: border-box;
+  transition:
+    max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.4s ease,
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.4s ease;
+}
+
+.img-faq-item.is-open .img-faq-panel {
+  max-height: 800px;
+  opacity: 1;
+  transform: translateY(0);
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+/* --- KHUSUS HOTSPOT LINK FAQ KE-6 --- */
+.faq-img-hotspot-wrap {
+  position: relative;
+  width: 100%;
+  display: block;
+}
+
+.faq-cta-hotspot {
+  position: absolute;
+  top: 18%; /* Tepat di atas baris "AMBIL AKSES E-BOOK SEKARANG!" */
+  left: 0%;
+  width: 100%;
+  height: 13%;
+  z-index: 5;
+  cursor: pointer;
+  border-radius: 6px;
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Penyesuaian Layar HP */
+@media (max-width: 480px) {
+  .img-faq-title {
+    font-size: 24px;
+  }
+  .img-faq-subtitle {
+    font-size: 14px;
+  }
+  .img-faq-container {
+    gap: 12px;
+  }
+  .img-faq-trigger {
+    padding: 10px 38px 10px 14px;
+  }
+  .img-faq-panel {
+    padding: 0 14px;
+  }
+  .img-faq-item.is-open .img-faq-panel {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .img-faq-icon {
+    right: 12px;
+    width: 20px;
+    height: 20px;
+  }
+  .img-faq-icon::before {
+    font-size: 20px;
+  }
+  .img-faq-icon::after {
+    width: 7px;
+    height: 7px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+  }
+}
+/* ---- ========= MARGIN + ========= ---- */
+.pengalaman {
+  margin-top: 0.5rem;
+}
+
+.faq-last {
+  font-weight: bold;
+  font-style: italic;
+}
+
+.d1 {
+  margin-top: 1.9rem;
+}
